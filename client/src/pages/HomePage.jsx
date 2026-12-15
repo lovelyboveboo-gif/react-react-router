@@ -22,6 +22,13 @@ function HomePage() {
     }
   };
 
+  // Requirement #3: ลบสินค้าบน Server (DELETE /products/:id)
+  // เมื่อลบสำเร็จ ให้ดึงข้อมูลใหม่จาก Server มาอัปเดต State เพื่อให้สินค้าหายไปจากหน้าจอ
+  const deleteProduct = async (productId) => {
+    await axios.delete(`http://localhost:4001/products/${productId}`);
+    getProducts();
+  };
+
   // ดึงข้อมูลสินค้าครั้งแรกตอนเปิดหน้า
   useEffect(() => {
     getProducts();
@@ -64,7 +71,13 @@ function HomePage() {
                 </div>
               </div>
 
-              <button className="delete-button">x</button>
+              {/* Requirement #3: กดแล้วลบสินค้าชิ้นนี้ */}
+              <button
+                className="delete-button"
+                onClick={() => deleteProduct(product.id)}
+              >
+                x
+              </button>
             </div>
           );
         })}
