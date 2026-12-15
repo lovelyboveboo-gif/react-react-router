@@ -67,7 +67,13 @@ function HomePage() {
                   >
                     View
                   </button>
-                  <button className="edit-button">Edit</button>
+                  {/* Requirement #4: กดแล้วไปหน้าแก้ไขสินค้าชิ้นนี้ */}
+                  <button
+                    className="edit-button"
+                    onClick={() => navigate(`/product/edit/${product.id}`)}
+                  >
+                    Edit
+                  </button>
                 </div>
               </div>
 
