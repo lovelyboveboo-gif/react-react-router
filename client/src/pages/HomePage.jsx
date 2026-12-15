@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function HomePage() {
   const [products, setProducts] = useState([]);
   const [isError, setIsError] = useState(null);
   const [isLoading, setIsLoading] = useState(null);
+  // useNavigate: ใช้เปลี่ยนหน้าเมื่อกดปุ่ม
+  const navigate = useNavigate();
 
+  // ดึงข้อมูลสินค้าทั้งหมดจาก Server (GET /products) แล้วเก็บลง State
   const getProducts = async () => {
     try {
       setIsError(false);
@@ -18,19 +22,24 @@ function HomePage() {
     }
   };
 
+  // ดึงข้อมูลสินค้าครั้งแรกตอนเปิดหน้า
   useEffect(() => {
     getProducts();
   }, []);
+
   return (
     <div>
       <div className="app-wrapper">
         <h1 className="app-title">Products</h1>
-        <button>Create Product</button>
+        {/* Requirement #1: กดแล้วไปหน้า Create Product */}
+        <button onClick={() => navigate("/product/create")}>
+          Create Product
+        </button>
       </div>
       <div className="product-list">
         {products.map((product) => {
           return (
-            <div className="product">
+            <div className="product" key={product.id}>
               <div className="product-preview">
                 <img
                   src="https://via.placeholder.com/250/250"
