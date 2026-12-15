@@ -53,7 +53,13 @@ function HomePage() {
                 <h2>Product price: {product.price}</h2>
                 <p>Product description: {product.description} </p>
                 <div className="product-actions">
-                  <button className="view-button">View</button>
+                  {/* Requirement #2: กดแล้วไปหน้าดูรายละเอียดสินค้าชิ้นนี้ */}
+                  <button
+                    className="view-button"
+                    onClick={() => navigate(`/product/view/${product.id}`)}
+                  >
+                    View
+                  </button>
                   <button className="edit-button">Edit</button>
                 </div>
               </div>
